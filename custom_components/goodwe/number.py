@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-import logging
 
-from goodwe import Inverter, InverterError
 from homeassistant.components.number import (
     NumberDeviceClass,
     NumberEntity,
@@ -16,6 +15,8 @@ from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfPower
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+
+from goodwe import Inverter, InverterError
 
 from .const import DOMAIN
 from .coordinator import GoodweConfigEntry
@@ -194,6 +195,20 @@ NUMBERS = (
         getter=lambda inv: inv.read_setting("battery_soc_protection"),
         mapper=lambda v: v,
         setter=lambda inv, val: inv.write_setting("battery_soc_protection", val),
+        filter=lambda inv: True,
+    ),
+    GoodweNumberEntityDescription(
+        key="meter_target_power_offset",
+        translation_key="meter_target_power_offset",
+        entity_category=EntityCategory.CONFIG,
+        device_class=NumberDeviceClass.POWER,
+        native_unit_of_measurement=UnitOfPower.WATT,
+        native_step=1,
+        native_min_value=-500,
+        native_max_value=500,
+        getter=lambda inv: inv.read_setting("meter_target_power_offset"),
+        mapper=lambda v: v,
+        setter=lambda inv, val: inv.write_setting("meter_target_power_offset", val),
         filter=lambda inv: True,
     ),
 )

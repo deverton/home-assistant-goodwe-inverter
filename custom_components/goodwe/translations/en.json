@@ -7,7 +7,7 @@
         "error": {
             "connection_error": "Failed to connect"
         },
-    "flow_title": "GoodWe",
+        "flow_title": "GoodWe",
         "step": {
             "user": {
                 "data": {
@@ -58,26 +58,29 @@
             "fast_charging_power": {
                 "name": "Fast charging power"
             },
-              "fast_charging_soc": {
+            "fast_charging_soc": {
                 "name": "Fast charging SoC"
+            },
+            "meter_target_power_offset": {
+                "name": "Meter target power offset"
             }
         },
         "select": {
             "ems_mode": {
                 "name": "EMS mode",
                 "state": {
-                "auto": "Auto",
-                "charge_pv": "Charge PV",
-                "discharge_pv": "Discharge PV",
-                "import_ac": "Import AC",
-                "export_ac": "Export AC",
-                "conserve": "Conserve",
-                "off_grid": "Off-grid",
-                "battery_standby": "Battery Standby",
-                "buy_power": "Buy Power",
-                "sell_power": "Sell Power",
-                "charge_battery": "Charge Battery",
-                "discharge_battery": "Discharge Battery"
+                    "auto": "Auto",
+                    "charge_pv": "Charge PV",
+                    "discharge_pv": "Discharge PV",
+                    "import_ac": "Import AC",
+                    "export_ac": "Export AC",
+                    "conserve": "Conserve",
+                    "off_grid": "Off-grid",
+                    "battery_standby": "Battery Standby",
+                    "buy_power": "Buy Power",
+                    "sell_power": "Sell Power",
+                    "charge_battery": "Charge Battery",
+                    "discharge_battery": "Discharge Battery"
                 }
             },
             "operation_mode": {
@@ -109,7 +112,7 @@
             },
             "fast_charging_switch": {
                 "name": "Fast charging switch"
-              },
+            },
             "load_control": {
                 "name": "Load control"
             },
@@ -140,4 +143,3 @@
         }
     }
 }
-
